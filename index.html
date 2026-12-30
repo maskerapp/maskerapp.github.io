@@ -4,50 +4,177 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MaskerApp – Your Apps. Your Privacy.</title>
-<meta name="description" content="MaskerApp: una calcolatrice funzionante che protegge l'accesso alle tue app con un PIN segreto.">
+<meta name="description" content="MaskerApp: una calcolatrice funzionante che apre un pannello privato con il tuo PIN segreto.">
+<meta name="theme-color" content="#0b0a1a">
 <style>
-  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0d0d12;color:#e8e8ee;line-height:1.6}
-  .wrap{max-width:760px;margin:0 auto;padding:48px 24px}
-  h1{font-size:40px;margin:0 0 4px}
-  .motto{color:#9a8cff;font-size:20px;margin:0 0 32px}
-  h2{margin-top:40px;font-size:22px;color:#fff}
-  .btn{display:inline-block;background:#7c6cff;color:#fff;text-decoration:none;padding:14px 24px;border-radius:12px;font-weight:600}
-  .card{background:#17171f;border:1px solid #26263a;border-radius:16px;padding:20px 24px;margin:16px 0}
-  ul{padding-left:20px}
-  a{color:#9a8cff}
-  footer{margin-top:56px;font-size:14px;color:#888}
+:root{--bg:#0b0a1a;--txt:#ecebff;--mut:#a9a6cf;--a1:#3d7bff;--a2:#a24bff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--txt);background:var(--bg);line-height:1.6;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:
+ radial-gradient(600px 400px at 15% 10%,rgba(61,123,255,.28),transparent 70%),
+ radial-gradient(700px 500px at 85% 30%,rgba(162,75,255,.25),transparent 70%),
+ radial-gradient(600px 500px at 50% 100%,rgba(90,60,200,.25),transparent 70%),var(--bg)}
+a{color:#b9a8ff}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+
+/* ---------- INTRO: tende di seta blu Borbone che si raccolgono ---------- */
+#intro{position:fixed;inset:0;z-index:50;pointer-events:none;overflow:hidden}
+.curtain{position:absolute;top:0;bottom:0;width:50.5%;overflow:hidden;
+ background:
+  linear-gradient(180deg,rgba(0,0,0,.35),transparent 25%,transparent 75%,rgba(0,0,0,.45)),
+  repeating-linear-gradient(90deg,#08143d 0,#132a72 14px,#2443a3 26px,#132a72 38px,#08143d 52px);
+ background-size:auto,52px 100%;
+ animation:gather 1s cubic-bezier(.75,0,.2,1) .3s forwards}
+.curtain:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(170,200,255,.28) 50%,transparent 70%);background-size:250% 100%;animation:sheen 1s ease .1s forwards}
+.curtain.l{left:0;box-shadow:inset -3px 0 0 #c9a54a,0 0 50px rgba(0,0,0,.7)}
+.curtain.r{right:0;box-shadow:inset 3px 0 0 #c9a54a,0 0 50px rgba(0,0,0,.7)}
+.curtain.l{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+.curtain.r{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+@keyframes gather{
+ 0%{width:50.5%;background-size:auto,52px 100%}
+ 60%{background-size:auto,22px 100%}
+ 85%{opacity:1}
+ 100%{width:0;background-size:auto,10px 100%;opacity:0}}
+.curtain.l{animation-name:gather,waveL}
+.curtain.r{animation-name:gather,waveR}
+@keyframes waveL{0%{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}100%{clip-path:polygon(0 0,100% 0,40% 100%,0 100%)}}
+@keyframes waveR{0%{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}100%{clip-path:polygon(0 0,100% 0,100% 100%,60% 100%)}}
+@keyframes sheen{from{background-position:100% 0}to{background-position:-50% 0}}
+#intro.done{display:none}
+
+/* ---------- HERO ---------- */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:60px 0}
+.mask{width:min(340px,72vw);filter:drop-shadow(0 0 40px rgba(140,90,255,.55));opacity:0;transform:scale(.7);animation:pop .9s cubic-bezier(.2,.9,.3,1.3) .9s forwards}
+.mask svg{width:100%;height:auto;display:block;animation:float 5s ease-in-out 2s infinite}
+h1{font-size:clamp(44px,9vw,84px);margin:18px 0 0;letter-spacing:-1px;font-weight:800;opacity:0;animation:fade .6s ease 1.25s forwards}
+.motto{font-size:clamp(18px,3.4vw,26px);margin:6px 0 28px;background:linear-gradient(90deg,#7fb0ff,#c49bff);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:0;animation:fade .6s ease 1.45s forwards}
+.cta{opacity:0;animation:fade .6s ease 1.65s forwards}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 28px;border-radius:16px;font-weight:700;color:#fff;text-decoration:none;background:linear-gradient(90deg,var(--a1),var(--a2));box-shadow:0 10px 40px rgba(120,80,255,.45);transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.scroll{margin-top:40px;color:var(--mut);font-size:14px;opacity:0;animation:fade .6s ease 2s forwards}
+@keyframes pop{to{opacity:1;transform:scale(1)}}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes float{50%{transform:translateY(-8px)}}
+
+/* ---------- GLASS ---------- */
+.glass{position:relative;background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.03));
+ border:1px solid rgba(255,255,255,.16);border-radius:24px;padding:26px;
+ backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 20px 50px rgba(0,0,0,.35);overflow:hidden}
+.glass:after{content:"";position:absolute;top:-60%;left:-30%;width:60%;height:220%;transform:rotate(25deg);
+ background:linear-gradient(90deg,transparent,rgba(255,255,255,.08),transparent);pointer-events:none}
+section{padding:40px 0}
+h2{font-size:clamp(26px,4.5vw,38px);margin:0 0 8px;text-align:center}
+.sub{color:var(--mut);text-align:center;margin:0 0 28px}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.ic{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:12px;background:linear-gradient(135deg,rgba(61,123,255,.35),rgba(162,75,255,.35));border:1px solid rgba(255,255,255,.18)}
+.glass h3{margin:0 0 6px;font-size:19px}
+.glass p{margin:0;color:var(--mut)}
+.steps{counter-reset:s}
+.steps .glass h3:before{counter-increment:s;content:counter(s);display:inline-flex;width:30px;height:30px;border-radius:50%;margin-right:10px;align-items:center;justify-content:center;font-size:15px;background:linear-gradient(135deg,var(--a1),var(--a2))}
+.plans{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.plans ul{list-style:none;padding:0;margin:14px 0 0}
+.plans li{padding:6px 0;color:var(--txt)}
+.plans li:before{content:"✓";color:#9d8bff;font-weight:700;margin-right:10px}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:linear-gradient(90deg,var(--a1),var(--a2));margin-left:8px;vertical-align:middle}
+.price{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.price span{padding:8px 12px;border-radius:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);font-size:14px}
+.price b{color:#fff}
+.pro{border-color:rgba(162,75,255,.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 0 50px rgba(162,75,255,.25)}
+.contact{text-align:center}
+.contact p{margin:6px 0}
+footer{text-align:center;color:var(--mut);font-size:14px;padding:40px 0 60px}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){#intro{display:none}.mask,h1,.motto,.cta,.scroll{animation:none;opacity:1;transform:none}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<div class="wrap">
+
+<div id="intro" aria-hidden="true">
+  <div class="curtain l"></div>
+  <div class="curtain r"></div>
+</div>
+
+<header class="hero wrap">
+  <div class="mask" role="img" aria-label="Logo MaskerApp">
+    <svg viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#3d7bff"/><stop offset="1" stop-color="#a24bff"/></linearGradient>
+        <mask id="eyes"><rect width="200" height="100" fill="#fff"/>
+          <ellipse cx="64" cy="47" rx="21" ry="10" transform="rotate(10 64 47)" fill="#000"/>
+          <ellipse cx="136" cy="47" rx="21" ry="10" transform="rotate(-10 136 47)" fill="#000"/>
+        </mask>
+      </defs>
+      <path mask="url(#eyes)" fill="url(#g)" d="M100 28C82 18 40 14 6 3c6 20 10 50 28 70 14 16 40 22 54 11 6-5 8-10 12-10s6 5 12 10c14 11 40 5 54-11 18-20 22-50 28-70-34 11-76 15-94 25z"/>
+    </svg>
+  </div>
   <h1>MaskerApp</h1>
   <p class="motto">Your Apps. Your Privacy.</p>
+  <div class="cta"><a class="btn" href="https://play.google.com/store/apps/details?id=com.maskerapp.app">▶&nbsp; Scarica su Google Play</a></div>
+  <div class="scroll">Scopri di più ↓</div>
+</header>
 
-  <p>MaskerApp è una <strong>calcolatrice funzionante</strong> che nasconde un pannello privato. Digita il tuo PIN e premi <strong>=</strong> per aprire le app che vuoi tenere lontane da occhi indiscreti.</p>
+<main class="wrap">
+  <section>
+    <h2 class="reveal">Una calcolatrice. Con un segreto.</h2>
+    <p class="sub reveal">Sul telefono sembra una normale calcolatrice, e funziona davvero.</p>
+    <div class="grid">
+      <div class="glass reveal"><div class="ic">🧮</div><h3>Calcolatrice vera</h3><p>Fa i conti come qualsiasi calcolatrice. Nessuno sospetta niente.</p></div>
+      <div class="glass reveal"><div class="ic">🔐</div><h3>PIN segreto</h3><p>Digita il tuo PIN e premi <b>=</b>: si apre il pannello privato.</p></div>
+      <div class="glass reveal"><div class="ic">🎭</div><h3>Le tue app, mascherate</h3><p>Apri le app che vuoi tenere private direttamente dal pannello.</p></div>
+      <div class="glass reveal"><div class="ic">🖼️</div><h3>Foto private</h3><p>Foto e video salvati solo sul tuo telefono. Mai inviati a server.</p></div>
+    </div>
+  </section>
 
-  <p><a class="btn" href="https://play.google.com/store/apps/details?id=com.maskerapp.app">Scarica su Google Play</a></p>
+  <section class="steps">
+    <h2 class="reveal">Come funziona</h2>
+    <p class="sub reveal">Tre passaggi e sei pronto.</p>
+    <div class="grid">
+      <div class="glass reveal"><h3>Scegli il PIN</h3><p>Al primo avvio imposti il codice che apre il pannello.</p></div>
+      <div class="glass reveal"><h3>Aggiungi le app</h3><p>Seleziona le app da tenere nel pannello privato.</p></div>
+      <div class="glass reveal"><h3>Nascondi le icone</h3><p>Ti guidiamo passo passo per Samsung, Xiaomi, POCO e altri.</p></div>
+    </div>
+  </section>
 
-  <h2>Come funziona</h2>
-  <ul>
-    <li>Sul telefono l'app appare come una normale calcolatrice.</li>
-    <li>Con PIN + = si apre il pannello privato con le tue app.</li>
-    <li>Ti guidiamo passo passo per nascondere le icone dalla Home (Samsung, Xiaomi, POCO e altri).</li>
-    <li>Foto private salvate solo sul tuo telefono, mai inviate a server.</li>
-  </ul>
+  <section>
+    <h2 class="reveal">Free o Pro</h2>
+    <p class="sub reveal">Inizia gratis. Passa a Pro quando vuoi.</p>
+    <div class="plans">
+      <div class="glass reveal"><h3>Free</h3>
+        <ul><li>1 app mascherata</li><li>Fino a 10 foto private</li><li>Pubblicità leggera</li></ul>
+      </div>
+      <div class="glass pro reveal"><h3>Pro <span class="tag">CONSIGLIATO</span></h3>
+        <ul><li>App illimitate</li><li>Icone personalizzate</li><li>Foto e video privati illimitati</li><li>Senza pubblicità</li></ul>
+        <div class="price"><span><b>€0,99</b>/mese</span><span><b>€6,99</b>/anno</span><span><b>€12,99</b> a vita</span></div>
+      </div>
+    </div>
+  </section>
 
-  <div class="card">
-    <strong>Free</strong> – 1 app mascherata, fino a 10 foto private, con pubblicità leggera.<br>
-    <strong>Pro</strong> – app illimitate, icone personalizzate, foto e video privati illimitati, senza pubblicità.
-  </div>
+  <section>
+    <div class="glass reveal">
+      <h3>🇬🇧 English</h3>
+      <p>MaskerApp is a fully working calculator with a secret. Enter your PIN and press <b>=</b> to open a private panel with the apps you want to keep to yourself. Step-by-step guides help you hide icons from your Home screen, and private photos stay on your device only.</p>
+    </div>
+  </section>
 
-  <h2>English</h2>
-  <p>MaskerApp is a fully working calculator that hides a private panel. Enter your PIN and press <strong>=</strong> to open the apps you want to keep private. Private photos stay on your device only.</p>
+  <section>
+    <div class="glass contact reveal">
+      <h3>Contatti · Contact</h3>
+      <p><a href="mailto:support.maskerapp@gmail.com">support.maskerapp@gmail.com</a></p>
+      <p><a href="https://ask-first-app-1.emergent.host/api/privacy">Privacy Policy (IT)</a> · <a href="https://ask-first-app-1.emergent.host/api/privacy?lang=en">Privacy Policy (EN)</a></p>
+    </div>
+  </section>
+</main>
 
-  <h2>Contatti / Contact</h2>
-  <p>Email: <a href="mailto:support.maskerapp@gmail.com">support.maskerapp@gmail.com</a></p>
-  <p><a href="https://ask-first-app-1.emergent.host/api/privacy">Privacy Policy (IT)</a> · <a href="https://ask-first-app-1.emergent.host/api/privacy?lang=en">Privacy Policy (EN)</a></p>
+<footer>© 2026 MaskerApp · Your Apps. Your Privacy.</footer>
 
-  <footer>© 2026 MaskerApp</footer>
-</div>
+<script>
+setTimeout(function(){document.getElementById('intro').classList.add('done')},1500);
+var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.15});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"7f7b0fd8732c4326aae4b9d58d5c514a","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
